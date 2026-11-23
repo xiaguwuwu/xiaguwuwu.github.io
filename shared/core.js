@@ -233,7 +233,8 @@
 
   /* ---------- 顶栏：当前所在区块的链接加黑底、加粗 ---------- */
   var navLinks = [].slice.call(document.querySelectorAll('.top nav a'));
-  var spied = navLinks.map(function(a){ return [a, document.querySelector(a.getAttribute('href'))]; })
+  var spied = navLinks.filter(function(a){ return a.hash && a.getAttribute('href').charAt(0) === '#'; })
+    .map(function(a){ return [a, document.querySelector(a.hash)]; })
     .filter(function(x){ return x[1] && !x[0].classList.contains('keep'); });
   function spy(){
     var cur = null, line = window.innerHeight * 0.35;
