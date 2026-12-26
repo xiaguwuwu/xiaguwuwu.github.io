@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'"
+    />
+    <title>一叙 · 单对话多任务互动演示</title>
+    <meta
+      name="description"
+      content="用一段对话为海风书店改文案、整理访谈、写邀请。点开任务卡就能查看版本和原话。纯前端模拟，仅使用虚构样例。"
+    />
+    <link rel="canonical" href="https://musteats.top/onewave/" />
+    <link rel="icon" href="./wave.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./demo.css" />
+    <script src="./demo.js" defer></script>
+  </head>
+  <body>
+    <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7" /></symbol>
+      <symbol id="redo" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7" /></symbol>
+      <symbol id="list" viewBox="0 0 24 24">
+        <path d="M9 6h12M9 12h12M9 18h12M3 6h1m-1 6h1m-1 6h1" />
+      </symbol>
+      <symbol id="send" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7" /></symbol>
+      <symbol id="go" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></symbol>
+      <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12m0-12L6 18" /></symbol>
+      <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6" /></symbol>
+      <symbol id="clock" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 7v5l3 2" />
+      </symbol>
+      <symbol id="info" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 11v5m0-9v.5" />
+      </symbol>
+      <symbol id="halt" viewBox="0 0 24 24">
+        <rect x="4" y="4" width="16" height="16" rx="4" />
+        <path d="M10 10h4v4h-4z" />
+      </symbol>
+    </svg>
+    <header>
+      <div class="brand">
+        <img src="./wave.svg" alt="" width="32" height="32" />
+        <h1>一叙</h1>
+        <button data-action="about">
+          互动演示<svg class="i"><use href="#info" /></svg>
+        </button>
+      </div>
+      <div class="tools">
+        <button data-action="all">
+          <svg class="i"><use href="#list" /></svg><span id="summary">全部任务</span>
+        </button>
+        <button data-action="reset" aria-label="重新体验" title="重新体验">
+          <svg class="i"><use href="#redo" /></svg><span>重新体验</span>
+        </button>
+      </div>
+    </header>
+    <main>
+      <section id="scroll" aria-label="主对话" tabindex="0">
+        <div class="column" id="feed" role="log" aria-label="对话记录" aria-live="polite"></div>
+      </section>
+      <div class="column dock">
+        <div id="cards" aria-label="任务卡"></div>
+        <div id="composer">
+          <div id="target"></div>
+          <textarea
+            maxlength="400"
+            spellcheck="false"
+            autocomplete="off"
+            rows="2"
+            aria-label="输入消息"
+            placeholder="想改哪一份？也可以点示例"
+          ></textarea>
+          <div class="controls">
+            <div id="examples">
+              <button data-example="官网再短点">官网再短点</button>
+              <button data-example="两份都改短">两份都改短</button>
+              <button data-example="写活动邀请">写活动邀请</button>
+            </div>
+            <button data-action="send" class="send" aria-label="发送" disabled>
+              <svg class="i"><use href="#send" /></svg>
+            </button>
+          </div>
+        </div>
+        <footer>虚构样例 · 未连接 AI · 输入只留在当前页面</footer>
+      </div>
+    </main>
+    <dialog id="panel" aria-labelledby="panel-title"></dialog>
+    <div id="notice" role="status"></div>
+    <noscript>请启用 JavaScript 以体验一叙的本地演示。</noscript>
+  </body>
+</html>
