@@ -48,7 +48,7 @@
     '</div>' +
     '<div class="canvas"><div class="out" id="bench" aria-live="polite"></div></div>');
   put('sections',
-    '<section class="sec" id="projects"><div class="sec-h"><h2>' + t('项目') + '</h2></div><ul class="plist" id="plist"></ul></section>' +
+    // 项目案例和个人项目在四个首页的静态 HTML 中，核心交互仍由 core.js 处理。
     '<section class="sec" id="works"><div class="sec-h"><h2>' + t('作品') + '</h2><div class="shelf-nav"><button type="button" class="sn" data-dir="-1" aria-label="' + t('往前翻') + '">' + svgA('<path d="m15 18-6-6 6-6"/>') + '</button><button type="button" class="sn" data-dir="1" aria-label="' + t('往后翻') + '">' + svgA('<path d="m9 18 6-6-6-6"/>') + '</button></div></div><div class="shelf" id="shelf" role="list" aria-label="' + t('作品书架') + '"></div></section>' +
     '<section class="sec" id="exp-sec"><div class="sec-h"><h2>' + t('经历') + '</h2></div><dl class="exp" id="exp"></dl></section>' +
     '<section class="sec apply" id="apply"><div class="apply-in">' +
